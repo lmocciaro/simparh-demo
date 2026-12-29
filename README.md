@@ -1,0 +1,20 @@
+# SIMPARH · Demo interactiva
+
+Prototipo de monitoreo hidrometeorológico para celular y panel web. Incluye mapas, alertas personales, comunicados segmentados, seguimiento de lecturas, gestión de estaciones y órdenes de trabajo.
+
+## Probar la demo
+
+Abrí **index.html** en un navegador moderno. Elegí **Lado a lado** para probar los perfiles de Ana y Leo junto al panel administrativo.
+
+Usá datos ficticios. Las mediciones, el correo, la entrega de avisos y los permisos son simulados. Al recargar se reinicia la sesión. No hay conexión con los sistemas de producción de ADA.
+
+## Desarrollo
+
+Editá los archivos fuente y ejecutá **python generar-demo.py** desde la raíz con Python 3. El generador usa la biblioteca estándar y crea index.html con los recursos integrados. Incluí el resultado actualizado junto con los cambios de código.
+
+- demo-shell.html contiene el panel y la navegación.
+- SIMPARH.html es la base de la vista móvil.
+- destinatarios.js y demo-phone.js gestionan los comunicados y las lecturas.
+- assets/ incluye la identidad visual y la fuente Encode Sans con su licencia OFL.
+
+La cartografía de referencia procede de Natural Earth. Los recursos institucionales conservan sus derechos respectivos.

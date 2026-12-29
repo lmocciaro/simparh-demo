@@ -1,0 +1,49 @@
+function accountPage(){
+ const user=parent.accountsDemo()
+ if(!user)return beginAccess()
+ show('account','Mi cuenta','<div class="box" style="overflow-wrap:anywhere"><b>'+parent.esc(user.name||'Cuenta verificada')+'</b><p>'+parent.esc(user.email)+'</p><small>'+parent.esc(user.town)+' · '+parent.esc(user.district)+'</small></div>'+btn('star','Mis favoritos')+btn('alerts','Mis alertas')+btn('register','Registrar o ingresar con otro correo')+btn('logout','Cerrar sesión'))
+}
+function beginAccess(value=''){
+ show('access','Ingresar o registrarme','<form id="accessForm" class="auth"><p>Guardá tus estaciones favoritas y configurá alertas personales con tu correo.</p><label>Correo electrónico<input id="mail" type="email" maxlength="150" required placeholder="ejemplo@example.com" value="'+parent.esc(value)+'" autocomplete="off"></label><small>Usá un correo ficticio. El código aparece en la demo. No se envían correos y las altas se borran al recargar.</small><button class="primary">Obtener código</button></form>'+btn('close','Volver al mapa'))
+ $('accessForm').onsubmit=e=>{
+  e.preventDefault()
+  const email=$('mail').value.trim().toLowerCase()
+  verifyAccess(email)
+ }
+}
+function verifyAccess(email,prior=''){
+ let code
+ do{code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)}while(code===prior)
+ const expires=Date.now()+300000
+ let attempts=0,used=false
+ show('verify','Verificá tu correo','<form class="auth" id="verifyForm"><p style="overflow-wrap:anywhere">'+parent.esc(email)+'</p><div class="box"><small>Bandeja simulada · Código válido por 5 minutos</small><strong id="mailCode">'+code+'</strong></div><label>Código de 6 dígitos<input id="mailPin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required placeholder="000000"></label><small role="alert" id="pinError"></small><button class="primary">Verificar código</button><div class="actions"><button type="button" id="sendAgain">Nuevo código</button><button type="button" id="changeMail">Cambiar correo</button></div></form>')
+ $('sendAgain').onclick=()=>verifyAccess(email,code)
+ $('changeMail').onclick=()=>beginAccess(email)
+ $('verifyForm').onsubmit=e=>{
+  e.preventDefault()
+  if(used||attempts>=5||Date.now()>=expires){$('pinError').textContent='Pedí un código nuevo para continuar.';return}
+  if($('mailPin').value!==code){
+   attempts++;$('pinError').textContent=attempts===5?'Pedí un código nuevo para continuar.':'Código incorrecto. Revisá los seis dígitos.';return
+  }
+  used=true
+  if(parent.verifiedAccount(email))accountPage()
+  else completeAccess(email)
+ }
+}
+function completeAccess(email){
+ const places=[...new Set(stations.map(s=>s.partido))].sort((a,b)=>a.localeCompare(b,'es'))
+ show('signup','Completá tu registro','<form id="signupForm" class="auth"><small style="overflow-wrap:anywhere">Correo verificado en la demo · '+parent.esc(email)+'</small><label>Residencia<select id="region"><option value="pba">Provincia de Buenos Aires</option><option value="other">Otra jurisdicción</option></select></label><label><span id="districtLabel">Partido</span><input id="district" list="places" maxlength="80" required></label><datalist id="places">'+places.map(p=>'<option value="'+parent.esc(p)+'"></option>').join('')+'</datalist><label>Localidad<input id="town" required maxlength="80"></label><label>Nombre (opcional)<input id="aliasName" maxlength="60"></label><small role="alert" id="signupError"></small><button class="primary">Crear cuenta</button></form>')
+ $('region').onchange=()=>{
+  const other=$('region').value==='other'
+  $('districtLabel').textContent=other?'Provincia o jurisdicción':'Partido'
+  $('district').setAttribute('list',other?'':'places')
+  $('district').value=$('town').value=''
+ }
+ $('signupForm').onsubmit=e=>{
+  e.preventDefault()
+  const district=$('district').value.trim(),town=$('town').value.trim()
+  if(!district||!town){$('signupError').textContent='Completá los datos de residencia.';return}
+  parent.verifiedAccount(email,{name:$('aliasName').value.trim(),district,town,other:$('region').value==='other'})
+  show('registered','Cuenta creada','<p>Ya podés guardar tus estaciones favoritas y recibir alertas en esta demo.</p>'+btn('alerts','Configurar alertas')+btn('close','Configurar más tarde'))
+ }
+}

@@ -1,0 +1,69 @@
+<style>
+body{grid-template-rows:52px 1fr 58px}
+header{padding:3px 8px 0}header img{width:93px}
+aside{top:6px;left:7px;right:7px}
+#periods,aside .actions,aside .bar,.intro,#stats,.tabs{display:none!important}
+#compact{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:2px 3px;background:var(--paper);border-radius:14px;box-shadow:var(--shadow)}
+#compact button{padding:0 6px;border-radius:11px;gap:4px;font-size:14px}
+#compact .period,#compact [aria-pressed=true]{padding:0 9px;color:var(--brand);background:var(--soft)}
+#compact .period svg{width:15px}
+#compact .overview{flex:1;color:var(--brand)}
+.tools{top:63px;right:7px}
+#counter{position:absolute;top:63px;left:8px;padding:0 11px;gap:6px;font-size:13px;box-shadow:var(--shadow);border-radius:18px;background:var(--paper)}
+#counter svg{width:17px}
+aside,.tools,#counter{transition:transform .18s ease,opacity .18s ease}
+main.moving aside{transform:translateY(-65px);opacity:0}
+main.moving aside #compact{pointer-events:none}
+main.moving .tools,main.moving #counter{transform:translateY(-55px)}
+@media(prefers-reduced-motion:reduce){aside,.tools,#counter{transition:none}}
+@media(max-width:370px){#compact button{font-size:12px;padding:0 3px}#compact{gap:1px}#compact .period{padding:0 5px}#compact button svg{width:17px}}
+</style>
+<script>
+const mainMap=document.querySelector('main')
+const compact=document.createElement('div')
+compact.id='compact'
+compact.innerHTML='<button data-do="variable"></button><button class="period" data-do="period"></button><button class="overview" data-do="overview">'+icon('rank')+' Resumen</button><button data-do="filter" aria-label="Filtros">'+icon('filter')+'</button>'
+document.querySelector('aside').prepend(compact)
+const counter=document.createElement('button')
+counter.id='counter'
+counter.dataset.do='list'
+mainMap.append(counter)
+const normalRun=run
+run=k=>{
+ if(k==='overview'){
+  const metrics=Array.from($('stats').children).map(b=>'<div class="row"><span>'+b.querySelector('small').textContent+'<small>'+b.querySelector('span').textContent+'</small></span><b>'+b.querySelector('strong').textContent+'</b></div>').join('')
+  show(k,'Resumen de la zona','<small>'+vars[state.v]+' · '+state.hours+' h · '+stamp(end())+'</small>'+metrics+btn('metrics','Personalizar indicadores')+btn('list','Ver estaciones'));return
+ }
+ if(k==='variable'){show(k,'Variable del mapa',vars.map((n,i)=>'<button data-var="'+i+'">'+n+'</button>').join(''));return}
+ normalRun(k)
+}
+const baseSummary=summary
+summary=()=>{
+ baseSummary()
+ compact.children[0].innerHTML=icon(state.v===0?'rain':state.v===1?'water':'layers')+['Lluvia','Nivel','Temp.','Humedad','Viento','Red'][state.v]+' ▾'
+ compact.children[1].innerHTML=state.hours+' h '+icon('down')
+ compact.children[3].setAttribute('aria-pressed',!!filter||only)
+ counter.innerHTML=icon('list')+visible.length+(visible.length===1?' estación':' estaciones')
+}
+let anchor,restore
+function reveal(){
+ clearTimeout(restore)
+ mainMap.classList.remove('moving')
+ compact.inert=false
+}
+function hideBar(){
+ clearTimeout(restore)
+ mainMap.classList.add('moving')
+ compact.inert=true
+}
+canvas.addEventListener('pointerdown',e=>{anchor=[e.clientX,e.clientY]})
+canvas.addEventListener('pointermove',e=>{
+ if(anchor&&canvas.hasPointerCapture(e.pointerId)&&Math.hypot(e.clientX-anchor[0],e.clientY-anchor[1])>5)hideBar()
+})
+function afterDrag(){if(!pointers.size){anchor=null;clearTimeout(restore);restore=setTimeout(reveal,450)}}
+canvas.addEventListener('lostpointercapture',afterDrag)
+canvas.addEventListener('wheel',()=>{hideBar();afterDrag()},{passive:true})
+window.addEventListener('blur',reveal)
+document.addEventListener('keydown',reveal)
+layout()
+</script>

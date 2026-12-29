@@ -1,0 +1,32 @@
+#panel:has(.measures){max-height:94dvh;padding:0 14px 16px}
+#panel:has(.measures) #content{gap:9px}
+#panel:has(.measures) .bar{padding:0;background:var(--paper)}
+#panel:has(.measures) #heading{font-size:1.35rem}
+#panel:has(.measures) #handle{height:15px;padding:7px}
+.context{font-size:.78rem;color:var(--muted);margin-top:0}
+.measures,.extremes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rainCard{--series:#01677b}.levelCard{--series:#9e1950}
+@media(prefers-color-scheme:dark){body:not(.light) .rainCard{--series:#79e4ee}body:not(.light) .levelCard{--series:#ff95bc}}
+body.dark .rainCard{--series:#79e4ee}body.dark .levelCard{--series:#ff95bc}
+.measures>div{border-radius:14px;padding:9px 12px;background:color-mix(in srgb,var(--series) 9%,var(--paper))}
+.measures strong{display:block;color:var(--series);font-size:1.7rem;line-height:1.3;font-weight:690;font-variant-numeric:tabular-nums}
+.measures strong small{color:inherit;font-size:1rem}
+.measures span,.extremes{font-size:.78rem;font-weight:550}
+.signal,.duration,.reading{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600}
+.signal{color:var(--series)}.signal svg{width:18px;height:18px}.signal b,.reading b{margin-left:auto;font-size:1rem;font-variant-numeric:tabular-nums}
+.duration b{margin-right:auto;font-size:1rem}.duration button{padding:0 9px;min-height:44px;font-size:.8rem}
+.duration [aria-pressed=true]{background:var(--brand);color:var(--paper)}
+.history{border:1px solid var(--line);border-radius:14px;padding:10px}
+.plot+.plot{padding-top:8px;margin-top:6px;border-top:1px solid var(--line)}
+.history .chart{color:var(--series);cursor:crosshair;touch-action:pan-y}
+.history .chart text{font-size:13px}
+#panel[data-ficha="1"] .history .chart{max-height:106px}
+.reading{color:var(--muted);margin-top:6px}.reading b{color:var(--ink);font-size:.87rem}
+#scrub{display:block;margin:0;width:100%;height:28px}
+.extremes span{background:var(--soft);border-radius:10px;padding:9px}
+.extremes b{display:block;font-size:1.05rem}
+#panel[data-ficha="2"]:has(.measures),#panel[data-ficha="3"]:has(.measures){max-height:100dvh}
+#panel[data-ficha="2"] .history .chart,#panel[data-ficha="3"] .history .chart{height:auto}
+#panel .actions button[data-do=expand]{background:var(--brand);color:var(--paper)}
+time.published{display:block;color:var(--muted,#465e6e);font-size:.84rem;margin:4px 0 9px}
+@media(max-width:355px){.duration button{padding:0 4px}.signal{font-size:.77rem}.measures>div{padding:8px}.context{font-size:.74rem}}
