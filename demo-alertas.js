@@ -1,5 +1,6 @@
 let alertStation=0
 function alertForm(p,id=alertStation,index=-1){
+ if(!parent.personalAccess()||p!==data().profile)return gatedAccess('alerts')
  const saved=p.alerts[index]
  const opts=stations.slice()
  if(!opts.length){show('alerts','Mis alertas','<p>No hay estaciones disponibles.</p>'+savedAlerts(p));return}
@@ -32,6 +33,7 @@ function alertForm(p,id=alertStation,index=-1){
  }
  $('saveRule').dataset.do='add'
  $('saveRule').onclick=()=>{
+  if(!parent.personalAccess()||p!==data().profile)return gatedAccess('alerts')
   const id=+$('where').value,v=+$('variable').value,op=$('operator').value,limit=$('limit').valueAsNumber,hours=v===0?+$('hours').value:null
   if(!parent.sensors(stations[id]).includes(v)||!$('limit').checkValidity()||!Number.isFinite(limit)){
    $('err').textContent=v===3?'Ingresá un porcentaje de 0 a 100.':'Revisá el umbral. Usá hasta dos decimales y respetá la unidad.';return

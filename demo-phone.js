@@ -18,13 +18,42 @@ document.addEventListener('toggle',event=>{
  parent.markNewsRead(n)
  document.querySelector('header [data-do=notice]').dataset.count=state.news.filter(item=>!item.reads.has(state.who)).length+state.profile.inbox.length||''
 },true)
+function gatedAccess(k){
+ const favorite=k==='star',fromStation=kind==='station'&&panel.open
+ const target={action:k,id:fromStation?selected:null}
+ const purpose=favorite?'Guardar estaciones favoritas':'Configurar alertas personales'
+ const account=parent.accountsDemo()
+ show('gate',favorite?'Favoritos':'Alertas','<div class="box"><b>'+purpose+'</b><p>Para continuar necesitás una cuenta con correo verificado y residencia registrada.</p><p>Usamos tu partido y localidad para enviarte comunicados de tu zona. Si vivís fuera de Buenos Aires, indicá tu jurisdicción y localidad.</p><small>No necesitás activar el GPS.</small></div><button class="primary" id="joinNow">Registrarme</button><button id="signNow">Ya tengo cuenta · Ingresar</button>'+btn('close','Volver al mapa'))
+ $('joinNow').onclick=()=>beginAccess('',target)
+ $('signNow').onclick=()=>beginAccess(account?.email||'',target)
+}
+function continueAccess(target){
+ if(!target||!parent.personalAccess()){accountPage();return}
+ if(target.id!==null){
+  selected=target.id
+  if(target.action==='star'){
+   const p=data().profile
+   if(!p.fav.includes(selected)){p.fav.push(selected);parent.render()}
+  }
+ }
+ kind=''
+ run(target.action)
+}
+function nextAccess(target){
+ if(!target)return ''
+ const label=target.action==='star'?(target.id===null?'Ir a Favoritos':'Guardar '+parent.esc(stations[target.id].name)+' en Favoritos'):'Configurar alerta'+(target.id===null?'':' en '+parent.esc(stations[target.id].name))
+ return '<button class="primary" id="returnPersonal">'+label+'</button>'
+}
+function bindNext(target){
+ if(target)$('returnPersonal').onclick=()=>continueAccess(target)
+}
 run=function(k){
  const {who,profile:p,news}=data()
  if(k==='account'){accountPage();return}
  if(k==='register'){beginAccess();return}
  if(k==='logout'){parent.enterAccount('guest');beginAccess();return}
- if(['star','alerts','stationAlert'].includes(k)&&who==='guest'){
-  show(k,k==='star'?'Favoritos':'Alertas','<p>Ingresá para guardar estaciones y recibir avisos personales.</p>'+btn('register','Ingresar o registrarme')+btn('close','Volver al mapa'));return
+ if((['star','alerts','stationAlert','add'].includes(k)||/^(edit|del|probe)\d+$/.test(k))&&!parent.personalAccess()){
+  gatedAccess(k==='star'||k==='stationAlert'?k:'alerts');return
  }
  if(k==='profiles'){parent.people();return}
  if(k==='locate'){center(-59.86,-36.78,3);toast('Ubicación simulada · Azul');return}

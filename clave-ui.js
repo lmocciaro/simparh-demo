@@ -9,7 +9,7 @@ function quickPanel(user){
  (active?'<small>Activado para esta cuenta.</small><button id="forgetKey">Desactivar en este navegador</button>':user&&parent.validatedForDemo()!==user.email?'<small>Primero validá el correo de esta cuenta.</small><button id="validateKey">Validar por correo</button>':'<small>'+copy+'</small><button id="useKey" class="primary">'+submit+'</button>')+
  '<small role="status" id="keyStatus"></small></div>'
 }
-function bindQuick(user){
+function bindQuick(user,target=null){
  const status=$('keyStatus')
  if(!status)return
  if($('validateKey'))$('validateKey').onclick=()=>beginAccess(user.email)
@@ -23,7 +23,7 @@ function bindQuick(user){
   status.textContent='Confirmá en tu dispositivo…'
   try{
    await parent.localAccess(!!user)
-   accountPage()
+   accountPage(target)
    toast(user?'Ingreso con dispositivo activado':'Ingreso confirmado')
   }catch(err){
    status.textContent=err.name==='NotAllowedError'?'No se confirmó el acceso. Podés reintentar o usar el correo.':'No se pudo usar la clave. Revisá el bloqueo del dispositivo o ingresá con el correo.'

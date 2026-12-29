@@ -16,9 +16,19 @@ function enterAccount(id){
  }
  picker.value=id;picker.dispatchEvent(new Event('change'))
 }
+function hasResidence(a){
+ return !!(a&&typeof a.district==='string'&&a.district.trim()&&typeof a.town==='string'&&a.town.trim())
+}
+function personalAccess(){
+ const a=accountsDemo()
+ return hasResidence(a)&&validatedEmail===a.email
+}
 function verifiedAccount(email,fields){
  let user=accounts.find(x=>x.email===email)
- if(!user&&!fields)return false
+ if(!hasResidence(user)){
+  if(!hasResidence(fields))return false
+  if(user)Object.assign(user,{district:fields.district,town:fields.town,other:fields.other,name:fields.name||user.name})
+ }
  if(!user){
   const id='user'+accounts.length
   user={...fields,id,email,at:fields.at||Date.now()}
