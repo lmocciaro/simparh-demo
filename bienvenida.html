@@ -30,7 +30,7 @@ body:has(#welcome[open]){overflow:hidden}
 #welcome footer{margin-top:18px;color:#466579;font-size:13px}
 @media(max-width:890px){#welcome .choices{grid-template-columns:1fr 1fr}#welcome .choices button:last-child{display:none}#welcome .hero .wrap{grid-template-columns:1fr 40%}}
 @media(max-width:640px){#welcome .hero .wrap,#welcome .choices{grid-template-columns:1fr}#welcome canvas{display:none}#welcome .introText{padding:21px 0}#welcome .introText p{font-size:15px}#welcome .wordmark img{width:115px}#welcome .wordmark{margin-bottom:18px}#welcome .wordmark span{font-size:12px}#welcome #beginDemo{width:100%;margin-top:16px}#welcome .guideBody{padding-top:18px}#welcome .choices{gap:10px}#welcome .choices button{padding:12px 14px}#welcome .hero small{display:block}}
-#welcome .wordmark img.adaMark{width:117px;height:56px;object-fit:cover;border-radius:6px}
+#welcome .wordmark img.adaMark{width:117px;height:56px;object-fit:cover;filter:url(#adaBlanco)}
 #welcome .introButtons{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 12px}
 #welcome #beginDemo{margin:0}
 #welcome #guidedStart{background:transparent;border:1px solid #89e6ed;color:white;padding:10px 16px;font-size:16px}
@@ -47,6 +47,10 @@ body:has(#guide:not(:empty)) .workspace{flex:1;min-height:0;height:auto;width:10
 @media(max-width:640px){#welcome .wordmark{gap:10px}#welcome .wordmark img.adaMark{width:92px;height:46px}#welcome .wordmark span{padding-left:9px}#welcome .wordmark img:first-child{width:30%}#welcome #guidedStart{width:100%}#welcome .introButtons{gap:9px;margin-top:14px}}
 </style>
 <dialog id="welcome" aria-labelledby="welcomeTitle">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs><filter id="adaBlanco" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1.35 0 0 1.24 0"/>
+</filter></defs></svg>
 <div class="hero"><div class="wrap">
 <div class="introText">
 <div class="wordmark"><img src="WHITEURL" alt="Red Provincial SIMPARH"><img class="adaMark" src="ADAIMAGE" alt="ADA · Autoridad del Agua"><span>Provincia de<br>Buenos Aires</span></div>
