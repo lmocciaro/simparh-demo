@@ -26,3 +26,7 @@ La cartografía de referencia procede de Natural Earth. Los recursos institucion
 ## Versionado
 
 Cada ejecución de Pages genera la versión v1.0.N, donde N corresponde al número de ejecución del flujo. La fecha y la hora son las de generación de la demo en hora argentina (ART). Se muestran en Más en el celular y en la cabecera del panel de escritorio. Las compilaciones fuera de Actions se identifican como versión local.
+
+## Residencia
+
+El registro incluye el catálogo local de partidos y localidades de Buenos Aires en assets/localidades-pba.json. Fuente: [API Georef de Argentina, provincia 06](https://apis.datos.gob.ar/georef/api/localidades?provincia=06&max=5000&campos=nombre,departamento,provincia). Se agrupan las localidades por departamento (partido) y se eliminan los nombres idénticos dentro de cada grupo. No se envían datos de registro a Georef.

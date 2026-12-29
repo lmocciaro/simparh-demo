@@ -33,18 +33,35 @@ function verifyAccess(email,prior='',target=null){
  }
 }
 function completeAccess(email,target){
- const places=[...new Set(stations.map(s=>s.partido))].sort((a,b)=>a.localeCompare(b,'es'))
- show('signup','Completá tu registro','<form id="signupForm" class="auth"><small style="overflow-wrap:anywhere">Correo verificado en la demo · '+parent.esc(email)+'</small><label>Residencia<select id="region"><option value="pba">Provincia de Buenos Aires</option><option value="other">Otra jurisdicción</option></select></label><label><span id="districtLabel">Partido</span><input id="district" list="places" maxlength="80" required></label><datalist id="places">'+places.map(p=>'<option value="'+parent.esc(p)+'"></option>').join('')+'</datalist><label>Localidad<input id="town" required maxlength="80"></label><label>Nombre (opcional)<input id="aliasName" maxlength="60"></label><small role="alert" id="signupError"></small><button class="primary">Crear cuenta</button></form>')
- $('region').onchange=()=>{
-  const other=$('region').value==='other'
-  $('districtLabel').textContent=other?'Provincia o jurisdicción':'Partido'
-  $('district').setAttribute('list',other?'':'places')
-  $('district').value=$('town').value=''
+ const catalog=CATALOGO_PBA
+ const order=new Intl.Collator('es-AR',{numeric:true}).compare
+ show('signup','Completá tu registro','<form id="signupForm" class="auth"><small style="overflow-wrap:anywhere">Correo verificado en la demo · '+parent.esc(email)+'</small><label>Residencia<select id="region"><option value="pba">Provincia de Buenos Aires</option><option value="other">Otra jurisdicción</option></select></label><div id="residenceFields"></div><label>Nombre (opcional)<input id="aliasName" maxlength="60"></label><small role="alert" id="signupError"></small><button class="primary">Crear cuenta</button></form>')
+ function residenceFields(){
+  const fields=$('residenceFields')
+  $('signupError').textContent=''
+  if($('region').value==='other'){
+   fields.innerHTML='<label>Provincia o jurisdicción<input id="district" required maxlength="80"></label><label>Localidad<input id="town" required maxlength="80"></label>'
+   return
+  }
+  fields.innerHTML='<label>Partido<select id="district" required><option value="">Seleccioná tu partido</option></select></label><label>Localidad<select id="town" disabled required></select></label><small id="townHint" role="status"></small>'
+  const district=$('district'),town=$('town')
+  for(const name of Object.keys(catalog).sort(order))district.add(new Option(name,name))
+  district.onchange=()=>{
+   const names=catalog[district.value]||[]
+   town.disabled=!names.length
+   town.replaceChildren(new Option(names.length?'Seleccioná tu localidad':'Elegí primero el partido',''))
+   for(const name of names.slice().sort(order))town.add(new Option(name,name))
+   $('townHint').textContent=names.length?names.length+(names.length===1?' localidad disponible':' localidades disponibles')+' · '+district.value:''
+   $('signupError').textContent=''
+  }
+  district.onchange()
  }
+ $('region').onchange=residenceFields
+ residenceFields()
  $('signupForm').onsubmit=e=>{
   e.preventDefault()
   const district=$('district').value.trim(),town=$('town').value.trim()
-  if(!district||!town){$('signupError').textContent='Completá los datos de residencia.';return}
+  if(!district||!town||($('region').value==='pba'&&!catalog[district]?.includes(town))){$('signupError').textContent='Completá los datos de residencia.';return}
   parent.verifiedAccount(email,{name:$('aliasName').value.trim(),district,town,other:$('region').value==='other'})
   show('registered','Cuenta creada',quickPanel(parent.accountsDemo())+'<p>Residencia registrada. Ya podés usar Favoritos y Alertas.</p>'+(target?nextAccess(target):btn('alerts','Configurar alertas'))+btn('close','Configurar más tarde'))
   bindNext(target);bindQuick(parent.accountsDemo(),target)
