@@ -10,7 +10,7 @@ Cada cambio que llega a `main` activa [la publicación automática](https://gith
 
 Abrí **index.html** en un navegador moderno. Elegí **Lado a lado** para probar los perfiles de Ana y Leo junto al panel administrativo.
 
-Usá datos ficticios. Las mediciones, el correo, la entrega de avisos y los permisos son simulados. Al recargar se reinicia la sesión. No hay conexión con los sistemas de producción de ADA.
+Usá datos ficticios. Las mediciones, el correo, la entrega de avisos y los permisos son simulados. Al recargar se reinicia la sesión. Si activás una clave de acceso, se guarda un perfil ficticio y su clave pública en el almacenamiento local del navegador para probar el reingreso. Reiniciar demo elimina ese vínculo. La credencial del dispositivo se administra por separado. La verificación WebAuthn se realiza localmente y no protege cuentas reales. No hay conexión con los sistemas de producción de ADA.
 
 ## Desarrollo
 

@@ -10,3 +10,4 @@ header button[data-do=account]:last-child{display:flex;align-items:center;justif
 #mailPin{letter-spacing:.3em;text-align:center}
 
 .newsItem summary{cursor:pointer}.newsItem summary small,.newsItem summary time{display:block}.newsItem summary::marker{color:var(--brand)}
+.quick{display:grid;gap:9px}.quick small{display:block;line-height:1.45}.quick small:empty{display:none}

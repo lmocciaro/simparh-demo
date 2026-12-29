@@ -21,12 +21,13 @@ function verifiedAccount(email,fields){
  if(!user&&!fields)return false
  if(!user){
   const id='user'+accounts.length
-  user={...fields,id,email,at:Date.now()}
+  user={...fields,id,email,at:fields.at||Date.now()}
   profiles[id]={fav:[],alerts:[],inbox:[]}
   accounts.push(user)
   recordADA('Registro','Alta de cuenta','','Correo verificado en demo',false)
  }
  enterAccount(user.id)
+ validatedEmail=user.email
  return true
 }
 function usersPanel(tiles){

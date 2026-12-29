@@ -1,10 +1,12 @@
 function accountPage(){
  const user=parent.accountsDemo()
  if(!user)return beginAccess()
- show('account','Mi cuenta','<div class="box" style="overflow-wrap:anywhere"><b>'+parent.esc(user.name||'Cuenta verificada')+'</b><p>'+parent.esc(user.email)+'</p><small>'+parent.esc(user.town)+' · '+parent.esc(user.district)+'</small></div>'+btn('star','Mis favoritos')+btn('alerts','Mis alertas')+btn('register','Registrar o ingresar con otro correo')+btn('logout','Cerrar sesión'))
+ show('account','Mi cuenta','<div class="box" style="overflow-wrap:anywhere"><b>'+parent.esc(user.name||'Cuenta verificada')+'</b><p>'+parent.esc(user.email)+'</p><small>'+parent.esc(user.town)+' · '+parent.esc(user.district)+'</small></div>'+quickPanel(user)+btn('star','Mis favoritos')+btn('alerts','Mis alertas')+btn('register','Registrar o ingresar con otro correo')+btn('logout','Cerrar sesión'))
+ bindQuick(user)
 }
 function beginAccess(value=''){
- show('access','Ingresar o registrarme','<form id="accessForm" class="auth"><p>Guardá tus estaciones favoritas y configurá alertas personales con tu correo.</p><label>Correo electrónico<input id="mail" type="email" maxlength="150" required placeholder="ejemplo@example.com" value="'+parent.esc(value)+'" autocomplete="off"></label><small>Usá un correo ficticio. El código aparece en la demo. No se envían correos y las altas se borran al recargar.</small><button class="primary">Obtener código</button></form>'+btn('close','Volver al mapa'))
+ show('access','Ingresar o registrarme',quickPanel(null)+'<form id="accessForm" class="auth"><p>Guardá tus estaciones favoritas y configurá alertas personales con tu correo.</p><label>Correo electrónico<input id="mail" type="email" maxlength="150" required placeholder="ejemplo@example.com" value="'+parent.esc(value)+'" autocomplete="off"></label><small>Usá un correo ficticio. El código aparece en la demo. No se envían correos y solo se recuerda el perfil si activás la clave.</small><button class="primary">Obtener código</button></form>'+btn('close','Volver al mapa'))
+ bindQuick(null)
  $('accessForm').onsubmit=e=>{
   e.preventDefault()
   const email=$('mail').value.trim().toLowerCase()
@@ -44,6 +46,7 @@ function completeAccess(email){
   const district=$('district').value.trim(),town=$('town').value.trim()
   if(!district||!town){$('signupError').textContent='Completá los datos de residencia.';return}
   parent.verifiedAccount(email,{name:$('aliasName').value.trim(),district,town,other:$('region').value==='other'})
-  show('registered','Cuenta creada','<p>Ya podés guardar tus estaciones favoritas y recibir alertas en esta demo.</p>'+btn('alerts','Configurar alertas')+btn('close','Configurar más tarde'))
+  show('registered','Cuenta creada',quickPanel(parent.accountsDemo())+'<p>Ya podés guardar tus estaciones favoritas y recibir alertas en esta demo.</p>'+btn('alerts','Configurar alertas')+btn('close','Configurar más tarde'))
+  bindQuick(parent.accountsDemo())
  }
 }

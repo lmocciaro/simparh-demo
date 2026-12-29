@@ -24,7 +24,7 @@ time.published{font-size:14px;color:#465e6e}</style>
 <div class="row logo"><img src="LOGOURL" alt="SIMPARH"><span>Demo<br>interactiva</span></div>
 <div class="modes"><button data-view="celular">Celular</button><button data-view="escritorio">Escritorio</button><button data-view="lado">Lado a lado</button></div>
 <select id="person" aria-label="Perfil del celular"><option value="ana">Ana · Productora</option><option value="leo">Leo · Técnico</option><option value="guest">Visitante</option></select>
-<div class="tools"><button onclick="routes()">Recorridos</button><button onclick="screens()">Pantallas</button><button onclick="people()">Perfiles</button><button onclick="resetDemo()">Reiniciar demo</button></div>
+<div class="tools"><button onclick="routes()">Recorridos</button><button onclick="screens()">Pantallas</button><button onclick="people()">Perfiles</button><button onclick="forgetAccess();resetDemo()">Reiniciar demo</button></div>
 </header>
 <div id="guide"></div>
 <div class="workspace">
@@ -55,7 +55,7 @@ function box(title,html){$('title').textContent=title;$('options').innerHTML=htm
 function closeBox(){$('modal').close()}
 document.querySelectorAll('button[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view))
 window.onresize=()=>view(document.body.dataset.view)
-$('person').onchange=e=>{who=e.target.value;api()?.switchUser();render()}
+$('person').onchange=e=>{endAccess();who=e.target.value;api()?.switchUser();render()}
 function people(){box('Perfiles de prueba','<p>Elegí quién usa el celular. Laura gestiona la red desde el escritorio.</p>'+['Ana · Productora de Azul','Leo · Técnico de campo','Visitante · Acceso público'].map((n,i)=>'<button onclick="choose('+i+')">'+n+'</button>').join('')+'<button onclick="closeBox();view(\'escritorio\')">Laura · Administración de ADA</button><p>Los cambios se guardan solo durante esta demostración.</p>')}
 function choose(i){closeBox();$('person').selectedIndex=i;$('person').dispatchEvent(new Event('change'));openPhone('home')}
 const pages=[['Mapa','home'],['Ficha de Azul','azul'],['Gráficos sincronizados','graph'],['Rankings','rank'],['Favoritos','star'],['Alertas','alerts'],['Novedades','notice'],['Capas','layers'],['Ingresar o registrarme','register']]
@@ -107,6 +107,7 @@ MAPSCRIPT
 STATSSCRIPT
 window.measuresForDemo=measures
 function resetDemo(){
+ endAccess()
  resetAccounts();resetAnalytics();resetHealth();orderStation='';chosenPeriod='30';clearAlertFilters();picked=8;resetMaps();route=-1;step=0;$('guide').innerHTML='';who='guest';tab=0;resetChecks();filterText='';$('person').value=who
  profiles={ana:{fav:[0,1],alerts:[exampleRule(0,1,1.2),exampleRule(1,0,40),exampleRule(2,2,5,"lt"),exampleRule(4,0,65),exampleRule(2,0,25,"gt",6),exampleRule(1,1,2.3),exampleRule(3,2,-2,"lt"),exampleRule(0,3,80),exampleRule(4,4,45)],inbox:[]},leo:{fav:[2,4,6],alerts:[exampleRule(0,1,1.8),exampleRule(1,0,60),exampleRule(0,0,50),exampleRule(2,2,9,"lt"),exampleRule(2,0,35),exampleRule(4,0,18,"gt",6),exampleRule(0,0,12,"gt",6),exampleRule(2,1,1.1),exampleRule(1,3,65),exampleRule(2,4,60)],inbox:[]},guest:{fav:[],alerts:[],inbox:[]}}
  news=[{ids:accounts.map(a=>a.id),reads:new Map(),at:'2026-12-28T12:30:00-03:00',title:'Red provincial de monitoreo',body:'Ya podés consultar las mediciones de lluvia y nivel en el mapa.'}]
