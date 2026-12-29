@@ -30,7 +30,7 @@ time.published{font-size:14px;color:#465e6e}</style>
 <div class="workspace">
 <div id="mobile"><iframe id="phone" title="SIMPARH en celular" allow="geolocation 'none'"></iframe></div>
 <div id="desk">
-<div class="bar"><div class="row"><img src="WHITEURL" alt="Red Provincial SIMPARH"><div><b>ADA · Panel de gestión</b><br><small>Red Provincial SIMPARH</small></div></div><div class="row"><small>Laura · Administradora</small><span class="avatar">LA</span></div></div>
+<div class="bar"><div class="row"><img src="WHITEURL" alt="Red Provincial SIMPARH"><div><b>ADA · Panel de gestión</b><br><small id="releaseDesk" style="display:inline">DEMO_RELEASE</small></div></div><div class="row"><small>Laura · Administradora</small><span class="avatar">LA</span></div></div>
 <nav id="tabs"></nav><section id="page"></section>
 </div></div>
 <dialog id="workOrder"><form id="workForm"><div class="row"><h2>Mantenimiento manual</h2><button type="button" onclick="this.closest('dialog').close()" aria-label="Cancelar">×</button></div><b id="workName"></b><label>Motivo<input id="workReason" required maxlength="180" pattern=".*\S.*" placeholder="Ej. Calibración del sensor de nivel"></label><button class="primary">Iniciar mantenimiento</button></form></dialog>
@@ -89,7 +89,7 @@ function render(){
  const draft=tab===2?$('editor')?.firstElementChild:null
  $('tabs').innerHTML=names.map((t,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="go('+i+')">'+t+'</button>').join('')
  let data=stations.filter(s=>!maintenance(s.id)),n=data.filter(s=>s.r>0),max=Math.max(0,...n.map(s=>s.r)),alerts=Object.values(profiles).flatMap(p=>p.alerts)
- let top='<article><div><h1>'+['Estado de la red','Estaciones','Comunicados','Actividad y Analítica','Alertas por estación','Incidentes y mantenimientos','Salud de la Red','Usuarios'][tab]+'</h1><small>Datos simulados · 28 dic 2026 · 15:00</small></div><button class="primary" onclick="go(2);openDraft()">+ Nuevo comunicado</button></article>'
+ let top='<article><div><h1>'+['Estado de la red','Estaciones','Comunicados','Actividad y Analítica','Alertas por estación','Incidentes y mantenimientos','Salud de la Red','Usuarios'][tab]+'</h1><small>Corte de datos simulados · 28 dic 2026 · 15:00</small></div><button class="primary" onclick="go(2);openDraft()">+ Nuevo comunicado</button></article>'
  let tiles=a=>'<div class="kpis">'+a.map(([k,v,t])=>'<div class="card"><small>'+k+'</small><strong>'+v+'</strong><em>'+t+'</em></div>').join('')+'</div>'
  let bins=[0,1,10,25,40,60].map((b,i,a)=>data.filter(s=>s.r!=null&&s.r>=b&&s.r<(a[i+1]||Infinity)).length)
  let chart='<div class="card"><div class="row"><h2>Lluvia acumulada · 24 h</h2><small>Estaciones por rango</small></div><svg class="chart" viewBox="0 0 580 145" role="img" aria-label="Cantidad de estaciones por rango de lluvia">'+bins.map((v,i)=>{let h=85*v/Math.max(1,...bins);return '<rect x="'+(i*96+16)+'" y="'+(115-h)+'" width="62" height="'+h+'" rx="5" fill="'+['#566775','#146a7b','#055ea7','#2e4b7d','#665291','#771c42'][i]+'"/><g font-size="14" text-anchor="middle" fill="#18334b"><text x="'+(i*96+47)+'" y="'+(107-h)+'">'+v+'</text><text x="'+(i*96+47)+'" y="138">'+['0','1–9','10–24','25–39','40–59','60+'][i]+' mm</text></g>'}).join('')+'</svg></div>'

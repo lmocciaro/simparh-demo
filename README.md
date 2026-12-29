@@ -22,3 +22,7 @@ Editá los archivos fuente y ejecutá **python generar-demo.py** desde la raíz 
 - assets/ incluye la identidad visual y la fuente Encode Sans con su licencia OFL.
 
 La cartografía de referencia procede de Natural Earth. Los recursos institucionales conservan sus derechos respectivos.
+
+## Versionado
+
+Cada ejecución de Pages genera la versión v1.0.N, donde N corresponde al número de ejecución del flujo. La fecha y la hora son las de generación de la demo en hora argentina (ART). Se muestran en Más en el celular y en la cabecera del panel de escritorio. Las compilaciones fuera de Actions se identifican como versión local.
