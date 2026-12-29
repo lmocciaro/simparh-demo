@@ -62,18 +62,13 @@ function choose(i){closeBox();$('person').selectedIndex=i;$('person').dispatchEv
 const pages=[['Mapa','home'],['Ficha de Azul','azul'],['Gráficos sincronizados','graph'],['Rankings','rank'],['Favoritos','star'],['Alertas','alerts'],['Novedades','notice'],['Capas','layers'],['Ingresar o registrarme','register']]
 function screens(){box('Pantallas del celular',pages.map(([n,k])=>'<button onclick="closeBox();openPhone(\''+k+'\')">'+n+'</button>').join(''))}
 const tours=[
-['Explorar la red',[['Elegí el período de lluvia y mové el mapa.','home'],['Consultá la medición de Azul.','azul'],['Deslizá el cursor para comparar lluvia y nivel.','graph'],['Revisá los valores parciales del ranking.','rank']]],
-['Crear una alerta',[['Ingresá en Favoritos con la cuenta de Ana y el código de prueba.','star'],['Elegí una estación y guardá el umbral de la variable elegida.','alerts'],['Probá una medición desde la alerta guardada.','alerts'],['Comprobá los avisos en el celular.','notice']]],
-['Comunicar desde ADA',[['Escribí y publicá un aviso de prueba en el panel de ADA.','publish'],['Leé el comunicado en el celular.','notice']]]]
-function routes(){box('Recorridos guiados','<button onclick="welcome()">Bienvenida · Cómo navegar la demo</button>'+tours.map(([n,a],i)=>'<button onclick="start('+i+')">'+(i+1)+' · '+n+' · '+a.length+' pasos</button>').join(''))}
+['Explorar la red',[['Seleccione el período de lluvia y desplace el mapa.','home'],['Consulte la medición de Azul.','azul'],['Deslice el cursor para comparar lluvia y nivel.','graph'],['Revise los valores parciales del ranking.','rank']]],
+['Crear una alerta',[['Ingrese en Favoritos con la cuenta de Ana y el código de prueba.','star'],['Seleccione una estación y guarde el umbral de la variable seleccionada.','alerts'],['Pruebe una medición desde la alerta guardada.','alerts'],['Compruebe los avisos en el celular.','notice']]],
+['Comunicar desde ADA',[['Redacte y publique un aviso de prueba en el panel de ADA.','publish'],['Lea el comunicado en el celular.','notice']]]]
+function routes(){box('Recorridos guiados','<button onclick="welcome()">Bienvenida · Guía de navegación</button><button onclick="startFullTour()">Recorrido completo · Aplicación y panel web</button>'+tours.map(([n,a],i)=>'<button onclick="start('+i+')">'+(i+1)+' · '+n+' · '+a.length+' pasos</button>').join(''))}
 function start(i){closeBox();route=i;step=0;choose(0);tour()}
-function tour(){
- const a=tours[route][1];if(step>=a.length){$('guide').innerHTML='';route=-1;return}
- let [tip,k]=a[step];$('guide').innerHTML='<span><b>'+ (step+1)+' / '+a.length+'</b>　'+tip+'</span><button onclick="step++;tour()">'+(step===a.length-1?'Finalizar':'Siguiente')+'</button><button aria-label="Salir del recorrido" onclick="step=99;tour()">×</button>'
- if(k==='publish'){view(innerWidth>890?'lado':'escritorio');go(2);openDraft()}else openPhone(k)
-}
 function go(i){if((i===7)!==(tab===7)){focusX=-60.15;focusY=-37.1;magnify=1}if($('editor'))$('editor').replaceChildren();tab=i;filterText='';render();$('desk').scrollTop=0}
-function ready(data,geo){initGeo(geo);stations=data;paintWelcome();syncIncidents();render();view(document.body.dataset.view)}
+function ready(data,geo){initGeo(geo);stations=data;$('guidedStart').disabled=false;paintWelcome();syncIncidents();render();view(document.body.dataset.view)}
 function getState(){return {who,profile:profiles[who],news:personalNews(),archive:news}}
 
 function published(n,label=''){

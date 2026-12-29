@@ -1,8 +1,10 @@
+TOURSOURCE
 function enterDemo(mode){
  $('welcome').close()
  view(mode||document.body.dataset.view)
 }
 function welcome(){
+ stopGuide()
  closeBox()
  $('welcome').showModal()
  $('welcome').scrollTop=0
