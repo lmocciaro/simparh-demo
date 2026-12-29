@@ -41,6 +41,7 @@ time.published{font-size:14px;color:#465e6e}</style>
  <input id="receiptQuery" type="search" placeholder="Buscar por nombre, correo o localidad" aria-label="Buscar destinatario" oninput="renderReceipt()">
  <div id="receiptRows"></div><small>Hora argentina · La primera apertura en la demo cuenta como lectura. Solo se incluyen las cuentas destinatarias al publicar.</small></dialog>
  <dialog id="userCard"  aria-labelledby="cardUserName"><div class="row"><div><small>Ficha de usuario</small><h2 id="cardUserName"></h2></div><button aria-label="Cerrar ficha de usuario" onclick="this.closest('dialog').close()">×</button></div><div id="userContents"></div></dialog><dialog id="checks"></dialog><dialog id="deskStation" aria-labelledby="deskName"><div><h2 id="deskName"></h2><button data-do="dismiss" aria-label="Cerrar ficha">×</button></div><div id="deskDetails"></div></dialog>
+WELCOMEHTML
 <dialog id="modal"><div class="row"><h2 id="title"></h2><button onclick="closeBox()" aria-label="Cerrar">×</button></div><div id="options"></div></dialog>
 <script>
 const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -62,9 +63,9 @@ const pages=[['Mapa','home'],['Ficha de Azul','azul'],['Gráficos sincronizados'
 function screens(){box('Pantallas del celular',pages.map(([n,k])=>'<button onclick="closeBox();openPhone(\''+k+'\')">'+n+'</button>').join(''))}
 const tours=[
 ['Explorar la red',[['Elegí el período de lluvia y mové el mapa.','home'],['Consultá la medición de Azul.','azul'],['Deslizá el cursor para comparar lluvia y nivel.','graph'],['Revisá los valores parciales del ranking.','rank']]],
-['Crear una alerta',[['Revisá las estaciones favoritas de Ana.','star'],['Elegí una estación y guardá el umbral de la variable elegida.','alerts'],['Probá una medición desde la alerta guardada.','alerts'],['Comprobá los avisos en el celular.','notice']]],
+['Crear una alerta',[['Ingresá en Favoritos con la cuenta de Ana y el código de prueba.','star'],['Elegí una estación y guardá el umbral de la variable elegida.','alerts'],['Probá una medición desde la alerta guardada.','alerts'],['Comprobá los avisos en el celular.','notice']]],
 ['Comunicar desde ADA',[['Escribí y publicá un aviso de prueba en el panel de ADA.','publish'],['Leé el comunicado en el celular.','notice']]]]
-function routes(){box('Recorridos guiados',tours.map(([n,a],i)=>'<button onclick="start('+i+')">'+(i+1)+' · '+n+' · '+a.length+' pasos</button>').join(''))}
+function routes(){box('Recorridos guiados','<button onclick="welcome()">Bienvenida · Cómo navegar la demo</button>'+tours.map(([n,a],i)=>'<button onclick="start('+i+')">'+(i+1)+' · '+n+' · '+a.length+' pasos</button>').join(''))}
 function start(i){closeBox();route=i;step=0;choose(0);tour()}
 function tour(){
  const a=tours[route][1];if(step>=a.length){$('guide').innerHTML='';route=-1;return}
@@ -72,7 +73,7 @@ function tour(){
  if(k==='publish'){view(innerWidth>890?'lado':'escritorio');go(2);openDraft()}else openPhone(k)
 }
 function go(i){if((i===7)!==(tab===7)){focusX=-60.15;focusY=-37.1;magnify=1}if($('editor'))$('editor').replaceChildren();tab=i;filterText='';render();$('desk').scrollTop=0}
-function ready(data,geo){initGeo(geo);stations=data;syncIncidents();render();view(document.body.dataset.view)}
+function ready(data,geo){initGeo(geo);stations=data;paintWelcome();syncIncidents();render();view(document.body.dataset.view)}
 function getState(){return {who,profile:profiles[who],news:personalNews(),archive:news}}
 
 function published(n,label=''){
@@ -113,5 +114,7 @@ function resetDemo(){
  news=[{ids:accounts.map(a=>a.id),reads:new Map(),at:'2026-12-28T12:30:00-03:00',title:'Red provincial de monitoreo',body:'Ya podés consultar las mediciones de lluvia y nivel en el mapa.'}]
  view(innerWidth>890?'lado':'celular');$('phone').srcdoc=src
 }
+WELCOMESCRIPT
 resetDemo()
+welcome()
 </script></html>

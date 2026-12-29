@@ -1,0 +1,62 @@
+<style>
+body:has(#welcome[open]){overflow:hidden}
+#welcome{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border-radius:0;background:#f2f7fa;color:#16354b;overflow:auto;overscroll-behavior:contain}
+#welcome button{margin:0;width:auto;text-align:center}
+#welcome .wrap{width:min(1060px,92%);margin:auto}
+#welcome .hero{border-top:5px solid transparent;border-image:linear-gradient(90deg,#ce1960,#74447a,#00b1bb) 1;background:linear-gradient(115deg,#0c293f 30%,#074d61);color:white}
+#welcome .hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:16px}
+#welcome .introText{padding:30px 0}
+#welcome .wordmark{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+#welcome .wordmark img{width:136px}
+#welcome .wordmark span{border-left:1px solid #6e96a6;padding-left:18px;color:#beebef;font-size:14px}
+#welcome h1{text-wrap:balance;font-size:clamp(30px,3.3vw,46px);line-height:1.12;letter-spacing:-1px;margin:0 0 14px}
+#welcome .introText p{font-size:17px;color:#deeff4;max-width:550px}
+#welcome #beginDemo{background:#89e6ed;color:#0b3244;padding:12px 24px;border:0;font-size:17px;margin:22px 0 10px;display:block}
+#welcome #beginDemo:hover{background:#b6f6fa}
+#welcome .hero small{color:#d4eaef}
+#welcome canvas{width:100%;height:100%;max-height:364px;min-height:300px;object-fit:contain}
+#welcome .guideBody{padding:24px 0 36px}
+#welcome h2{font-size:22px;letter-spacing:-.3px;margin-bottom:12px}
+#welcome .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#welcome .choices button{display:grid;text-align:left;gap:7px;padding:16px;border-radius:14px;font-weight:400;align-content:start;line-height:1.45}
+#welcome .choices b{display:flex;align-items:center;gap:10px;color:#01677b;font-size:17px}
+#welcome .choices b:after{content:"→";margin-left:auto}
+#welcome .choices svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7}
+#welcome .tip{padding:15px 0 22px;line-height:1.65}
+#welcome .guideFeatures{background:white;border:1px solid #d6e3ea;border-radius:14px;padding:0 18px}
+#welcome details+details{border-top:1px solid #dde9ef}
+#welcome summary{font-weight:600;color:#07596c;cursor:pointer;padding:14px 0}
+#welcome details p{padding:0 0 14px;max-width:85ch}
+#welcome footer{margin-top:18px;color:#466579;font-size:13px}
+@media(max-width:890px){#welcome .choices{grid-template-columns:1fr 1fr}#welcome .choices button:last-child{display:none}#welcome .hero .wrap{grid-template-columns:1fr 40%}}
+@media(max-width:640px){#welcome .hero .wrap,#welcome .choices{grid-template-columns:1fr}#welcome canvas{display:none}#welcome .introText{padding:21px 0}#welcome .introText p{font-size:15px}#welcome .wordmark img{width:115px}#welcome .wordmark{margin-bottom:18px}#welcome .wordmark span{font-size:12px}#welcome #beginDemo{width:100%;margin-top:16px}#welcome .guideBody{padding-top:18px}#welcome .choices{gap:10px}#welcome .choices button{padding:12px 14px}#welcome .hero small{display:block}}
+</style>
+<dialog id="welcome" aria-labelledby="welcomeTitle">
+<div class="hero"><div class="wrap">
+<div class="introText">
+<div class="wordmark"><img src="WHITEURL" alt="Red Provincial SIMPARH"><span>Autoridad del Agua<br>Provincia de Buenos Aires</span></div>
+<h1 id="welcomeTitle">Explorá la red de monitoreo hídrico</h1>
+<p>Consultá cuánto llovió y cómo cambió el nivel del agua en cada estación. Desde el panel de ADA, podés ver qué estaciones necesitan atención y avisar a la población.</p>
+<button id="beginDemo" autofocus onclick="enterDemo()">Iniciar demo →</button>
+<small>Datos simulados. Usá información ficticia al registrarte.</small>
+</div>
+<canvas id="introMap" width="880" height="720" aria-label="Mapa ilustrativo de estaciones de la provincia de Buenos Aires"></canvas>
+</div></div>
+<div class="wrap guideBody">
+<h2>Cómo navegar la demo</h2>
+<div class="choices">
+<button onclick="enterDemo('celular')"><b><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>Celular</b>Mové el mapa, elegí un período y tocá una estación para ver sus mediciones y gráficos.</button>
+<button onclick="enterDemo('escritorio')"><b><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Escritorio</b>Recorré las pestañas del panel de ADA. Empezá por el mapa de estado y abrí la ficha de una estación.</button>
+<button onclick="enterDemo('lado')"><b><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M10 3v18"/></svg>Lado a lado</b>Publicá un comunicado para todos desde el panel y abrilo en la campana del celular para probar ambas vistas.</button>
+</div>
+<p class="tip">Podés cambiar de vista en la barra superior. Usá <b>Recorridos</b> para seguir una guía, <b>Pantallas</b> para ir a una función y <b>Perfiles</b> para cambiar de usuario.</p>
+<h2>Qué podés probar</h2>
+<div class="guideFeatures">
+<details open><summary>Mapa, mediciones y rankings</summary><p>El mapa comienza con la lluvia acumulada en 24 horas. Cambiá de variable, ajustá las capas y reproducí la evolución temporal. En cada ficha podés comparar lluvia y nivel con gráficos sincronizados. El ranking ordena las estaciones de la zona visible.</p></details>
+<details><summary>Registro, favoritos y alertas personales</summary><p>Entrá al perfil y escribí un correo ficticio. Copiá el código de la bandeja simulada e indicá tu partido y localidad, o elegí otra jurisdicción. Guardá estaciones y definí qué variable, período y umbral activan cada alerta. También podés probar el ingreso con tu dispositivo.</p></details>
+<details><summary>Usuarios, comunicados y seguimiento de lecturas</summary><p>Filtrá las cuentas por residencia y consultá sus favoritos y alertas. Enviá un aviso de prueba a todos o a varios partidos o localidades. Abrí el comunicado en el panel para consultar quién lo recibió y quién lo abrió.</p></details>
+<details><summary>Salud de la red y mantenimiento</summary><p>Revisá el último reporte y el historial de fallas. Configurá límites, evaluá anomalías y asigná órdenes de trabajo. Una estación en mantenimiento sigue visible, pero sus mediciones quedan fuera de los indicadores, rankings y alertas personales.</p></details>
+<details><summary>Estadísticas, actividad y auditoría</summary><p>Compará umbrales, disponibilidad y tiempos de resolución. En Actividad y Analítica explorá el uso de la app durante una tormenta, consultá la bitácora y exportá los resultados en CSV.</p></details>
+</div>
+<footer>Reiniciar demo restaura los ejemplos y elimina el vínculo local de acceso. No se envían correos ni avisos reales. Para volver a esta guía, elegí Recorridos → Bienvenida.<br>DEMO_RELEASE</footer>
+</div></dialog>
