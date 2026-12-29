@@ -4,13 +4,17 @@ Prototipo de monitoreo hidrometeorológico para celular y panel web. Incluye map
 
 ## Probar la demo
 
+[Abrir SIMPARH en GitHub Pages](https://lmocciaro.github.io/simparh-demo/)
+
+Cada cambio que llega a `main` activa [la publicación automática](https://github.com/lmocciaro/simparh-demo/actions/workflows/pages.yml). GitHub Actions ejecuta el generador y publica únicamente el HTML generado. También podés iniciar el flujo manualmente desde Actions.
+
 Abrí **index.html** en un navegador moderno. Elegí **Lado a lado** para probar los perfiles de Ana y Leo junto al panel administrativo.
 
 Usá datos ficticios. Las mediciones, el correo, la entrega de avisos y los permisos son simulados. Al recargar se reinicia la sesión. No hay conexión con los sistemas de producción de ADA.
 
 ## Desarrollo
 
-Editá los archivos fuente y ejecutá **python generar-demo.py** desde la raíz con Python 3. El generador usa la biblioteca estándar y crea index.html con los recursos integrados. Incluí el resultado actualizado junto con los cambios de código.
+Editá los archivos fuente y ejecutá **python generar-demo.py** desde la raíz con Python 3. El generador usa la biblioteca estándar y crea index.html con los recursos integrados. Los cambios hechos directamente en index.html se pierden al regenerar la demo.
 
 - demo-shell.html contiene el panel y la navegación.
 - SIMPARH.html es la base de la vista móvil.
