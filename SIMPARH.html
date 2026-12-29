@@ -165,7 +165,7 @@ const colors=['#566775','#146a7b','#055ea7','#2e4b7d','#665291','#771c42']
 const levels=['Actualizada','Demorada','Sin transmisión','Sin información']
 const fmt=n=>n==null?'Sin datos':n.toLocaleString('es-AR',{maximumFractionDigits:2})
 const read=()=>{try{return JSON.parse(localStorage.simparhUX||'{}')}catch{return {}}}
-let state={v:0,x:-60.15,y:-37.15,z:1,hours:24,points:true,rivers:true,names:true,heat:false,ind:true,theme:'',...read()}
+let state={v:0,x:-60.15,y:-37.15,z:1,hours:24,points:true,rivers:true,names:true,heat:false,ind:true,theme:'light',...read()}
 const save=()=>{try{localStorage.simparhUX=JSON.stringify(state)}catch{}}
 let frame=24,timer,visible=[],filter='',only=false,stage=1,selected=0,kind='',watch,locationPoint,chartDay=4
 const now=Date.UTC(2026,11,28,15),date=t=>new Date(now+t*3600000).toISOString(),stamp=t=>date(t).slice(8,10)+'/12 · '+date(t).slice(11,16),end=()=>frame-24
