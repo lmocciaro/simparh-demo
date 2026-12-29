@@ -71,7 +71,7 @@ function tour(){
  let [tip,k]=a[step];$('guide').innerHTML='<span><b>'+ (step+1)+' / '+a.length+'</b>　'+tip+'</span><button onclick="step++;tour()">'+(step===a.length-1?'Finalizar':'Siguiente')+'</button><button aria-label="Salir del recorrido" onclick="step=99;tour()">×</button>'
  if(k==='publish'){view(innerWidth>890?'lado':'escritorio');go(2);openDraft()}else openPhone(k)
 }
-function go(i){if($('editor'))$('editor').replaceChildren();tab=i;filterText='';render();$('desk').scrollTop=0}
+function go(i){if((i===7)!==(tab===7)){focusX=-60.15;focusY=-37.1;magnify=1}if($('editor'))$('editor').replaceChildren();tab=i;filterText='';render();$('desk').scrollTop=0}
 function ready(data,geo){initGeo(geo);stations=data;syncIncidents();render();view(document.body.dataset.view)}
 function getState(){return {who,profile:profiles[who],news:personalNews(),archive:news}}
 

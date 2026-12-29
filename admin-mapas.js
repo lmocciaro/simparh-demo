@@ -32,8 +32,9 @@ function mapInit(){
 }
 function paintMaps(){
  if(!$('land0')||!land)return
- const isRules=!!$('mapSeriesSelect')||!!$('healthAtlas')||!!$('territoryAtlas')
- let data=stations.filter(s=>!isRules||mapRules.has(s.id))
+ const residence=!!$('residenceAtlas')
+ const isRules=residence||!!$('mapSeriesSelect')||!!$('healthAtlas')||!!$('territoryAtlas')
+ let data=residence?residencePoints:stations.filter(s=>!isRules||mapRules.has(s.id))
  if(!isRules&&!data.some(s=>s.id===picked))picked=data[0]?.id
  const selected=stations[picked]
  for(let i of ($('land1')?[0,1]:[0])){
@@ -52,9 +53,9 @@ function paintMaps(){
  for(let s of data){
  let x=ox+(s.x-focusX)*.8*scale,y=oy-(s.y-focusY)*scale
  if(x<0||x>w||y<0||y>h)continue
- const info=report(s),symbol=['●','▲','■','?','M'][info.status]
+ const info=residence?{}:report(s),symbol=['●','▲','■','?','M'][info.status]
  const color=i?statusColors[info.status]:s.r==null?'#505e70':rainColors[[1,10,25,40,60,Infinity].findIndex(n=>s.r<n)]
- const rule=isRules&&mapRules.get(s.id)
+ const rule=residence?{label:s.count,title:s.name+' · '+s.count+(s.count===1?' cuenta':' cuentas'),color:s.count===1?'#01677b':'#643981'}:isRules&&mapRules.get(s.id)
  if(tab===3&&analytics.layer===4&&rule){
  const radius=Math.min(110,scale*1.3)*(.6+rule.intensity)
  const gradient=ctx.createRadialGradient(x,y,0,x,y,radius)
@@ -64,13 +65,13 @@ function paintMaps(){
  ctx.fillStyle=gradient;ctx.fillRect(x-radius,y-radius,radius*2,radius*2)
  }
  let px=x,py=y
- for(let j=0;j<(tab===6||tab===3?800:180);j++){
- if(px>(rule?32:16)&&px<w-(rule?32:16)&&py>12&&py<h-12&&!(px>w-55&&py<148)&&!used.some(([a,b])=>Math.abs(px-a)<(tab===6||tab===3?48:rule?66:34)&&Math.abs(py-b)<27))break
+ for(let j=0;j<(residence||tab===6||tab===3?800:180);j++){
+ if(px>(rule?32:16)&&px<w-(rule?32:16)&&py>12&&py<h-12&&!(px>w-55&&py<148)&&!used.some(([a,b])=>Math.abs(px-a)<(residence||tab===6||tab===3?48:rule?66:34)&&Math.abs(py-b)<27))break
  px=x+Math.cos(j*2.4)*6*Math.sqrt(j);py=y+Math.sin(j*2.4)*6*Math.sqrt(j)
  }
  used.push([px,py]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(px,py);ctx.strokeStyle='#648291';ctx.stroke()
  if(rule){
- marks+='<button title="'+esc(rule.title)+'" aria-label="'+esc(rule.title)+'" onclick="'+(tab===6?'openHistory('+s.id+')':'openStation('+s.id+',4,mapRules.get('+s.id+').group)')+'" class="mark" style="left:'+px+'px;top:'+py+'px;background:'+rule.color+'">'+rule.label+'</button>'
+ marks+='<button title="'+esc(rule.title)+'" aria-label="'+esc(rule.title)+'" onclick="'+(residence?'chooseArea('+data.indexOf(s)+')':tab===6?'openHistory('+s.id+')':'openStation('+s.id+',4,mapRules.get('+s.id+').group)')+'" class="mark" style="left:'+px+'px;top:'+py+'px;background:'+rule.color+'">'+rule.label+'</button>'
  continue
  }
  marks+='<button title="'+esc(desc(s))+'" aria-label="'+esc(desc(s))+'" aria-pressed="'+(picked===s.id)+'" onclick="chooseStation('+s.id+')" class="mark" style="left:'+px+'px;top:'+py+'px;background:'+color+'">'+(i?symbol:info.status===4?'M':s.r==null?'—':s.r+(s.partial?'*':''))+'</button>'

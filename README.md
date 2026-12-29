@@ -30,3 +30,5 @@ Cada ejecución de Pages genera la versión v1.0.N, donde N corresponde al núme
 ## Residencia
 
 El registro incluye el catálogo local de partidos y localidades de Buenos Aires en assets/localidades-pba.json. Fuente: [API Georef de Argentina, provincia 06](https://apis.datos.gob.ar/georef/api/localidades?provincia=06&max=5000&campos=nombre,departamento,provincia). Se agrupan las localidades por departamento (partido) y se eliminan los nombres idénticos dentro de cada grupo. No se envían datos de registro a Georef.
+
+El mapa de Usuarios usa centroides de [departamentos](https://apis.datos.gob.ar/georef/api/departamentos?provincia=06&max=5000) y [localidades](https://apis.datos.gob.ar/georef/api/localidades?provincia=06&max=5000) de Georef incluidos en assets/centros-pba.json. Se conserva el primer centroide de cada nombre de localidad dentro de cada partido. Las posiciones representan zonas y no domicilios.
